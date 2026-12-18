@@ -2,6 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Beyond the Ancient Gate v1</title>
 		<style>
 html, body, #canvas {
@@ -93,12 +94,6 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html,body{position:fixed;inset:0;width:100%;height:100%;}</style><script>(function(){function f(){window.dispatchEvent(new Event('resize'))}addEventListener('orientationchange',function(){setTimeout(f,400)});addEventListener('load',function(){setTimeout(f,800);setTimeout(f,2500)})})()</script>
-	<style>
-#touch-shortcuts[hidden]{display:none}
-#touch-shortcuts{display:flex;gap:8px;position:fixed;z-index:2;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none}
-#touch-shortcuts button{pointer-events:auto;touch-action:manipulation;min-width:74px;min-height:44px;padding:4px 10px;border:1px solid #e6c782;border-radius:10px;background:rgba(26,21,18,.92);color:#fff4d8;font:bold 14px system-ui,sans-serif}
-#touch-shortcuts button:active{background:#715435}
-</style>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -115,13 +110,9 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<div id="touch-shortcuts" role="group" aria-label="터치 조작" hidden>
-<button id="touch-menu" type="button">☰ 메뉴</button>
-<button id="touch-bag" type="button">가방</button>
-</div>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":88178784,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":88188304,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -130,32 +121,6 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
 
-	const canvas = document.getElementById('canvas');
-	const touchShortcuts = document.getElementById('touch-shortcuts');
-	const coarsePointer = matchMedia('(any-pointer: coarse)');
-	let gameReady = false;
-	function syncTouchShortcuts() {
-		touchShortcuts.hidden = !gameReady ||
-			!(coarsePointer.matches || navigator.maxTouchPoints > 0);
-	}
-	if (coarsePointer.addEventListener) {
-		coarsePointer.addEventListener('change', syncTouchShortcuts);
-	}
-	function bindShortcut(id, key, code) {
-		document.getElementById(id).addEventListener('click', (event) => {
-			if (touchShortcuts.hidden) return;
-			event.preventDefault();
-			event.stopPropagation();
-			canvas.focus({preventScroll: true});
-			for (const type of ['keydown', 'keyup']) {
-				canvas.dispatchEvent(new KeyboardEvent(type, {
-					key, code, bubbles: true, cancelable: true, repeat: false
-				}));
-			}
-		});
-	}
-	bindShortcut('touch-menu', 'Escape', 'Escape');
-	bindShortcut('touch-bag', 'i', 'KeyI');
 	let initializing = true;
 	let statusMode = '';
 
@@ -247,8 +212,6 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			setStatusMode('hidden');
-			gameReady = true;
-			syncTouchShortcuts();
 		}, displayFailureNotice);
 	}
 }());
