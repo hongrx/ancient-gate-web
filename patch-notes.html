@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고대문 너머 · 12월 21일 웹 테스트판 패치노트</title><link rel="icon" href="patch-gate.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d141b;color:#d4dfe2;font:16px/1.74 "Malgun Gothic",sans-serif;word-break:keep-all}main{width:min(840px,92%);margin:0 auto;padding:42px 0}header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid #334654;color:#f6dfa0;font-weight:bold}header span{display:flex;gap:10px;align-items:center}img{image-rendering:pixelated}a{color:#9ef3cb;text-underline-offset:5px}small{color:#9ab3c3}h1,h2{color:#ffdfa2;line-height:1.35}h1{font-size:clamp(28px,5.1vw,43px);letter-spacing:-.055em;margin:32px 0 12px}h2{font-size:22px;letter-spacing:-.035em;margin:0 0 12px}h2:before{content:"";display:inline-block;background:#8ddfb6;width:9px;height:9px;margin:0 13px 3px 2px;transform:rotate(45deg)}p{margin:0 0 14px}section{margin:26px 0 0;padding:22px 0 0;border-top:1px solid #334654}aside{background:#152731;border-left:4px solid #83d7b2;padding:15px 18px;margin:22px 0}strong{color:#fff2d6}ul{padding-left:21px;margin:8px 0}li{margin-bottom:7px}li::marker{color:#81d5b0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 9px;border-bottom:1px solid #243743;text-align:left}th{color:#88d9c0;background:#14252f}td:first-child{color:#ffe3af}tr:nth-child(2n){background:#111e28}footer{margin-top:30px}footer a{background:#98e2bc;color:#10261c;padding:10px 20px;text-decoration:none;font-weight:bold;box-shadow:0 4px #488f76}a:focus-visible{outline:3px solid white}@media(max-width:620px){main{padding:22px 0}body{font-size:15px}table{font-size:14px}th,td{padding:8px 4px;overflow-wrap:anywhere}td:first-child{width:27%}td:nth-child(2){width:27%}header{font-size:14px}h2{font-size:19px}}
+</style></head><body><main>
+<header><span><img src="patch-gate.svg" width="32" height="32" alt="">고대문 너머</span><small>2026. 12. 21　/　웹 테스트판 패치노트</small></header>
+<h1>옆걸음으로 조준하고, 지형으로 반격하세요</h1>
+<p>적을 바라본 채 옆으로 달려 보세요. 추격하는 몬스터를 축전 수정 앞으로 유인하면 잠시 발을 묶을 수 있습니다.</p>
+<aside><strong>웹 테스트 혜택 유지</strong><br>7개 지역과 캐릭터 7명을 모두 이용할 수 있습니다. 상자 50개는 저장 칸마다 한 번만 지급합니다. 이미 받은 칸에는 이번 업데이트로 추가 지급되지 않습니다.</aside>
+<section><h2>캐릭터와 몬스터의 움직임</h2>
+<ul><li>탐험가를 제외한 6명에게 16방향 보행과 옆걸음을 추가했습니다. 이동 중 공격해도 발걸음이 이어지고, 뒤로 걸을 때는 발을 딛는 순서가 바뀝니다.</li>
+<li>탐험가가 달리거나 광선포를 사용할 때 발이 바닥에서 들리는 현상을 줄였습니다.</li>
+<li>지상 몬스터의 다리가 이동 거리에 맞춰 움직입니다. 달팽이와 복어가 멈출 때 외형과 높이가 갑자기 달라지던 문제를 수정했습니다.</li>
+<li>적으로 등장한 트리켑이 일부 방향에서 잘리거나 사라지던 오류를 수정했습니다.</li></ul></section>
+<section><h2>7개 지역의 반응형 오브젝트</h2>
+<p>가까이 다가가면 주변 일반 몬스터에게 효과가 발동합니다. 한 번 사용하면 36초 뒤 다시 활성화됩니다. 보스와 봉인석은 영향을 받지 않습니다.</p>
+<table><thead><tr><th>지역</th><th>오브젝트</th><th>효과</th></tr></thead><tbody>
+<tr><td>이끼 유적</td><td>끈끈이 버섯</td><td>지상 적을 느리게 합니다.</td></tr>
+<tr><td>침수 온실</td><td>수압 연꽃</td><td>적을 밀쳐내고 느리게 합니다.</td></tr>
+<tr><td>번개 유적</td><td>축전 수정</td><td>적을 1.4초간 제자리에 묶습니다.</td></tr>
+<tr><td>저주받은 개활지</td><td>혼령 등불</td><td>적의 발을 묶고 이동 속도를 낮춥니다.</td></tr>
+<tr><td>용암지대</td><td>화산탄</td><td>폭발로 피해를 주고 잔열로 적을 느리게 합니다.</td></tr>
+<tr><td>버림받은 성</td><td>파열하는 갑옷</td><td>주변 적에게 피해를 주고 밀쳐냅니다.</td></tr>
+<tr><td>눈먼 관측소</td><td>중력 우물</td><td>적을 중앙으로 당기고 느리게 합니다.</td></tr>
+</tbody></table>
+<p style="margin-top:14px">빠르게 돌진하는 공중 몬스터도 지역마다 다른 모습으로 바꿨습니다. 이끼 유적에서는 잎날개 포자나방을, 눈먼 관측소에서는 일식의 눈을 조심하세요.</p></section>
+<section><h2>퀘스트와 지도</h2><ul>
+<li>퀘스트 의뢰인과 떠돌이의 출현 위치를 퀘스트 구역 안으로 옮겼습니다. 성벽과 절벽 위에 서 있는 듯한 모습도 줄였습니다.</li>
+<li>침수 온실의 ‘밤의 펌프’에서 펌프 기사가 이동 방향에 따라 걷고 멈춥니다.</li>
+<li>NPC 머리 위 표시와 미니맵 아이콘을 픽셀 스타일로 통일했습니다.</li>
+<li>바위와 석상의 밑동을 그림자에 맞추고, 버림받은 성의 큰 유골은 평지에 놓이도록 변경했습니다. 난파선과 수련잎의 물결 움직임은 유지했습니다.</li></ul></section>
+<footer><a href="./">웹 테스트판 시작하기 →</a><small>이전 화면이 보이면 게임 탭을 모두 닫고 다시 열어 주세요.</small></footer>
+</main></body></html>
