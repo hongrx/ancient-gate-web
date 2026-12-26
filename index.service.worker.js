@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '948E194D0F6D-gear|101227712';
+const CACHE_VERSION = '3C3A4E991C3A-test|101347216';
 /** @type {string} */
 const CACHE_PREFIX = 'Beyond the Ancie-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

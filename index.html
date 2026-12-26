@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<link rel="preload" as="image" href="gate-dawn-v1.webp" fetchpriority="high">
 		<title>Beyond the Ancient Gate v1</title>
 		<style>
@@ -75,7 +75,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html,body{position:fixed;inset:0;width:100%;height:100%;}</style><script>(function(){function f(){window.dispatchEvent(new Event('resize'))}addEventListener('orientationchange',function(){setTimeout(f,400)});addEventListener('load',function(){setTimeout(f,800);setTimeout(f,2500)})})()</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html,body{position:fixed;inset:0;width:100%;height:100%;}</style><script>(function(){function f(){window.dispatchEvent(new Event('resize'))}addEventListener('orientationchange',function(){setTimeout(f,400)});addEventListener('load',function(){setTimeout(f,800);setTimeout(f,2500)})})()</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -91,14 +91,14 @@ body {
    <div id="loading">
     <div id="row"><span id="stage" role="status">게임 확인 중</span><span id="amount"></span></div>
     <progress id="status-progress" aria-labelledby="stage"></progress>
-    <a href="patch-notes.html" target="_blank" rel="noopener">12.22 패치노트 ↗</a>
+    <a href="patch-notes.html" target="_blank" rel="noopener">12.26 패치노트 ↗</a>
    </div>
    <div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":101227712,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":101347216,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 
 
@@ -111,7 +111,7 @@ const GODOT_THREADS_ENABLED = false;
  const amount = document.getElementById('amount');
  const versionKey = 'ancient-gate:loaded';
  // Refresh this pack fingerprint on export, even for an equal-size replacement.
- const build = '948E194D0F6D-' + JSON.stringify(GODOT_CONFIG.fileSizes);
+ const build = '3C3A4E991C3A-' + JSON.stringify(GODOT_CONFIG.fileSizes);
  let previous;
  try { previous = localStorage.getItem(versionKey); } catch {}
  stage.textContent = !previous ? '게임 다운로드 중' :
@@ -227,5 +227,71 @@ const GODOT_THREADS_ENABLED = false;
 	}
 }());
 		</script>
-	</body>
+	<!--gate-rotate:start--><style>
+#rotate-gate[hidden]{display:none}
+#rotate-gate{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:linear-gradient(180deg,#09102022 5%,#080f19b8 38%,#07131ef7 76%),url("gate-dawn-v1.webp") 67% center/cover;color:#fff3d1;font:600 clamp(15px,4.2vw,21px)/1.4 system-ui,sans-serif;text-align:center;padding:env(safe-area-inset-top) 6vw env(safe-area-inset-bottom);touch-action:manipulation;overflow:auto}
+#rotate-gate section{width:100%;min-width:0;margin-top:min(24vh,225px);max-width:29rem;padding:12px 0 26px}
+#rotate-gate h1{font:inherit;font-size:1.27em;letter-spacing:-.025em;word-break:keep-all;text-shadow:0px 2px 3px #050e19;margin:.65em 0 1.35em}
+#rotate-gate svg{width:68px;filter:drop-shadow(0 3px 0 #161123)}
+#rotate-gate button{display:block;margin:.6em auto;min-height:50px;font:inherit;width:min(90%,300px);padding:.65em 1em;border:2px solid #ffe49d;color:#251d16;background:#ffce73;box-shadow:inset 0 -4px 0 #bc7445,0 0 0 3px #301e25;cursor:pointer;word-break:keep-all}
+#rotate-gate button+button{background:#112936ea;color:#bcf2ed;box-shadow:inset 0 -4px 0 #10212c,0 0 0 3px #06131c;border-color:#6caba9;font-size:.91em}
+#rotate-gate button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-height:520px){
+ #rotate-gate section{margin-top:clamp(0px,calc(50dvh - 145px),80px);padding:4px 0}
+ #rotate-gate svg{width:clamp(44px,13dvh,60px)}
+ #rotate-gate h1{font-size:1.15em;line-height:1.25;margin:.45em 0 .95em}
+ #rotate-gate button{padding:.55em .65em}
+}
+@media(orientation:landscape){#rotate-gate{display:none}}
+</style>
+<div id="rotate-gate" hidden role="dialog" aria-modal="true" aria-labelledby="rotate-title">
+<section>
+<svg viewBox="0 0 34 28" fill="none" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true">
+<path stroke="#82e4da" d="M21 1H33V23H29M25 4H29"/>
+<path fill="#13283a" stroke="#ffe49d" d="M1 13H25V27H1Z"/><path stroke="#ffe49d" d="M21 18V22M6 9V7H8V5H10V3H17M3 6L6 9L9 6"/>
+</svg>
+<h1 id="rotate-title"></h1>
+<button type="button"></button><button type="button"></button>
+</section>
+</div>
+<script>
+(() => {
+ const phrases={
+ ko:['기기를 가로로 돌려 주세요','가로 전체 화면','세로로 계속하기'],
+ en:['Turn your device sideways','Play in full screen','Continue in portrait'],
+ ja:['端末を横向きにしてください','全画面でプレイ','縦向きで続ける'],
+ zh:['请将设备横置','横屏全屏游戏','继续使用竖屏'],
+ tw:['請將裝置橫放','橫向全螢幕遊玩','繼續使用直向模式'],
+ de:['Dreh dein Gerät ins Querformat','Im Vollbild spielen','Im Hochformat fortfahren'],
+ es:['Gira el dispositivo en horizontal','Pantalla completa','Continuar en vertical'],
+ ru:['Поверните устройство горизонтально','На весь экран','Продолжить вертикально'],
+ fr:['Tournez votre appareil à l’horizontale','Jouer en plein écran','Continuer en mode portrait'],
+ pt:['Gire o aparelho na horizontal','Jogar em tela cheia','Continuar na vertical']
+ };
+ const dialog=document.getElementById('rotate-gate'),buttons=dialog.querySelectorAll('button'),canvas=document.getElementById('canvas');
+ const lang=navigator.language.toLowerCase();
+ const words=phrases[/^zh-(tw|hk|mo|hant)/.test(lang)?'tw':lang.split('-')[0]]||phrases.en;
+ dialog.lang=lang; dialog.querySelector('h1').textContent=words[0]; buttons[0].textContent=words[1];buttons[1].textContent=words[2];
+ const portrait=matchMedia('(orientation:portrait)'), launch=()=>{
+   if(!portrait.matches||!(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches))return;
+   dialog.hidden=false;canvas.inert=true;
+   const close=()=>{dialog.hidden=true;canvas.inert=false;canvas.focus({preventScroll:true});window.removeEventListener('resize',rotate);};
+   const rotate=()=>{if(!portrait.matches)close()};
+   window.addEventListener('resize',rotate);
+   buttons[1].onclick=close;
+   buttons[0].onclick=async()=>{
+     try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.()}catch{}
+     try{await screen.orientation?.lock?.('landscape')}catch{}
+     rotate();
+     if(portrait.matches&&!dialog.hidden){buttons[0].hidden=true;buttons[0].style.display='none';buttons[1].focus()}
+   };
+   if(!document.documentElement.requestFullscreen&&!screen.orientation?.lock)buttons[0].style.display='none';
+ };
+ const status=document.getElementById('status');
+ if(!status){launch();return}
+ const observer=new MutationObserver(()=>{if(!status.isConnected){observer.disconnect();launch()}});
+ observer.observe(status.parentNode,{childList:true});
+})();
+</script><!--gate-rotate:end-->
+</body>
 </html>
